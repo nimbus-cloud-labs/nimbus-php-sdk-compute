@@ -30,35 +30,37 @@ final class ComputeServiceClient
         return $this->inner;
     }
 
-    public function attachInterface(array $params, array $body): OperationHandle
+    public function attachInterface(array $params, InterfacePayload|array $body): OperationHandle
     {
         $pathParams = [];
         if (!array_key_exists('switch', $params)) {
             throw new InvalidPathError('switch');
         }
         $pathParams['switch'] = (string) $params['switch'];
-        $result = $this->inner->invoke(self::attachInterfaceSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof InterfacePayload ? $body : InterfacePayload::fromArray($body);
+        $result = $this->inner->invoke(self::attachInterfaceSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function attachInterfaceAndWait(array $params, array $body): OperationHandle
+    public function attachInterfaceAndWait(array $params, InterfacePayload|array $body): OperationHandle
     {
         $handle = $this->attachInterface($params, $body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function bootstrapAgentCredentials(array $params, array $body): array
+    public function bootstrapAgentCredentials(array $params, BootstrapCredentialsBody|array $body): BootstrapCredentialsResponse
     {
         $pathParams = [];
         if (!array_key_exists('host_id', $params)) {
             throw new InvalidPathError('host_id');
         }
         $pathParams['host_id'] = (string) $params['host_id'];
-        $result = $this->inner->invoke(self::bootstrapAgentCredentialsSpec(), $pathParams, $body);
-        return $result->body;
+        $normalizedBody = $body instanceof BootstrapCredentialsBody ? $body : BootstrapCredentialsBody::fromArray($body);
+        $result = $this->inner->invoke(self::bootstrapAgentCredentialsSpec(), $pathParams, $normalizedBody->toArray());
+        return BootstrapCredentialsResponse::fromArray((array) $result->body);
     }
 
-    public function claimAgentJob(array $params): array
+    public function claimAgentJob(array $params): HostJobResponse
     {
         $pathParams = [];
         if (!array_key_exists('host_id', $params)) {
@@ -66,7 +68,7 @@ final class ComputeServiceClient
         }
         $pathParams['host_id'] = (string) $params['host_id'];
         $result = $this->inner->invoke(self::claimAgentJobSpec(), $pathParams, null);
-        return $result->body;
+        return HostJobResponse::fromArray((array) $result->body);
     }
 
     public function completeAgentJob(array $params): mixed
@@ -84,53 +86,57 @@ final class ComputeServiceClient
         return $result->body;
     }
 
-    public function createNetwork(array $body): OperationHandle
+    public function createNetwork(CreateNetworkPayload|array $body): OperationHandle
     {
         $pathParams = [];
-        $result = $this->inner->invoke(self::createNetworkSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof CreateNetworkPayload ? $body : CreateNetworkPayload::fromArray($body);
+        $result = $this->inner->invoke(self::createNetworkSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function createNetworkAndWait(array $body): OperationHandle
+    public function createNetworkAndWait(CreateNetworkPayload|array $body): OperationHandle
     {
         $handle = $this->createNetwork($body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function createNic(array $body): OperationHandle
+    public function createNic(CreateNicPayload|array $body): OperationHandle
     {
         $pathParams = [];
-        $result = $this->inner->invoke(self::createNicSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof CreateNicPayload ? $body : CreateNicPayload::fromArray($body);
+        $result = $this->inner->invoke(self::createNicSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function createNicAndWait(array $body): OperationHandle
+    public function createNicAndWait(CreateNicPayload|array $body): OperationHandle
     {
         $handle = $this->createNic($body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function createSwitch(array $body): OperationHandle
+    public function createSwitch(SwitchPayload|array $body): OperationHandle
     {
         $pathParams = [];
-        $result = $this->inner->invoke(self::createSwitchSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof SwitchPayload ? $body : SwitchPayload::fromArray($body);
+        $result = $this->inner->invoke(self::createSwitchSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function createSwitchAndWait(array $body): OperationHandle
+    public function createSwitchAndWait(SwitchPayload|array $body): OperationHandle
     {
         $handle = $this->createSwitch($body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function createVm(array $body): OperationHandle
+    public function createVm(CreateVmPayload|array $body): OperationHandle
     {
         $pathParams = [];
-        $result = $this->inner->invoke(self::createVmSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof CreateVmPayload ? $body : CreateVmPayload::fromArray($body);
+        $result = $this->inner->invoke(self::createVmSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function createVmAndWait(array $body): OperationHandle
+    public function createVmAndWait(CreateVmPayload|array $body): OperationHandle
     {
         $handle = $this->createVm($body);
         return $this->inner->waiter()->wait($handle);
@@ -153,24 +159,25 @@ final class ComputeServiceClient
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function detachInterface(array $params, array $body): OperationHandle
+    public function detachInterface(array $params, InterfacePayload|array $body): OperationHandle
     {
         $pathParams = [];
         if (!array_key_exists('switch', $params)) {
             throw new InvalidPathError('switch');
         }
         $pathParams['switch'] = (string) $params['switch'];
-        $result = $this->inner->invoke(self::detachInterfaceSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof InterfacePayload ? $body : InterfacePayload::fromArray($body);
+        $result = $this->inner->invoke(self::detachInterfaceSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function detachInterfaceAndWait(array $params, array $body): OperationHandle
+    public function detachInterfaceAndWait(array $params, InterfacePayload|array $body): OperationHandle
     {
         $handle = $this->detachInterface($params, $body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function failAgentJob(array $params, array $body): mixed
+    public function failAgentJob(array $params, FailPayload|array $body): mixed
     {
         $pathParams = [];
         if (!array_key_exists('host_id', $params)) {
@@ -181,7 +188,8 @@ final class ComputeServiceClient
             throw new InvalidPathError('job_id');
         }
         $pathParams['job_id'] = (string) $params['job_id'];
-        $result = $this->inner->invoke(self::failAgentJobSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof FailPayload ? $body : FailPayload::fromArray($body);
+        $result = $this->inner->invoke(self::failAgentJobSpec(), $pathParams, $normalizedBody->toArray());
         return $result->body;
     }
 
@@ -207,18 +215,19 @@ final class ComputeServiceClient
         return $result->body;
     }
 
-    public function heartbeat(array $body): mixed
+    public function heartbeat(HeartbeatPayload|array $body): mixed
     {
         $pathParams = [];
-        $result = $this->inner->invoke(self::heartbeatSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof HeartbeatPayload ? $body : HeartbeatPayload::fromArray($body);
+        $result = $this->inner->invoke(self::heartbeatSpec(), $pathParams, $normalizedBody->toArray());
         return $result->body;
     }
 
-    public function listIdempotencyRecords(): array
+    public function listIdempotencyRecords(): IdempotencyListResponse
     {
         $pathParams = [];
         $result = $this->inner->invoke(self::listIdempotencyRecordsSpec(), $pathParams, null);
-        return $result->body;
+        return IdempotencyListResponse::fromArray((array) $result->body);
     }
 
     public function listNetworks(): mixed
@@ -247,53 +256,57 @@ final class ComputeServiceClient
         return $this->inner->paginator(self::listNicsSpec(), $pathParams);
     }
 
-    public function lookupPxeBoot(array $body): array
+    public function lookupPxeBoot(BootLookupPayload|array $body): BootLookupResponse
     {
         $pathParams = [];
-        $result = $this->inner->invoke(self::lookupPxeBootSpec(), $pathParams, $body);
-        return $result->body;
+        $normalizedBody = $body instanceof BootLookupPayload ? $body : BootLookupPayload::fromArray($body);
+        $result = $this->inner->invoke(self::lookupPxeBootSpec(), $pathParams, $normalizedBody->toArray());
+        return BootLookupResponse::fromArray((array) $result->body);
     }
 
-    public function migrateVm(array $params, array $body): OperationHandle
+    public function migrateVm(array $params, VmMigrationRequestPayload|array $body): OperationHandle
     {
         $pathParams = [];
         if (!array_key_exists('id', $params)) {
             throw new InvalidPathError('id');
         }
         $pathParams['id'] = (string) $params['id'];
-        $result = $this->inner->invoke(self::migrateVmSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof VmMigrationRequestPayload ? $body : VmMigrationRequestPayload::fromArray($body);
+        $result = $this->inner->invoke(self::migrateVmSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function migrateVmAndWait(array $params, array $body): OperationHandle
+    public function migrateVmAndWait(array $params, VmMigrationRequestPayload|array $body): OperationHandle
     {
         $handle = $this->migrateVm($params, $body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function reportAgentStatus(array $params, array $body): mixed
+    public function reportAgentStatus(array $params, HeartbeatPayload|array $body): mixed
     {
         $pathParams = [];
         if (!array_key_exists('host_id', $params)) {
             throw new InvalidPathError('host_id');
         }
         $pathParams['host_id'] = (string) $params['host_id'];
-        $result = $this->inner->invoke(self::reportAgentStatusSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof HeartbeatPayload ? $body : HeartbeatPayload::fromArray($body);
+        $result = $this->inner->invoke(self::reportAgentStatusSpec(), $pathParams, $normalizedBody->toArray());
         return $result->body;
     }
 
-    public function rotateAgentCredentials(array $params, array $body): mixed
+    public function rotateAgentCredentials(array $params, RotateAgentCredentialsRequest|array $body): mixed
     {
         $pathParams = [];
         if (!array_key_exists('host_id', $params)) {
             throw new InvalidPathError('host_id');
         }
         $pathParams['host_id'] = (string) $params['host_id'];
-        $result = $this->inner->invoke(self::rotateAgentCredentialsSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof RotateAgentCredentialsRequest ? $body : RotateAgentCredentialsRequest::fromArray($body);
+        $result = $this->inner->invoke(self::rotateAgentCredentialsSpec(), $pathParams, $normalizedBody->toArray());
         return $result->body;
     }
 
-    public function shutdownHost(array $params): array
+    public function shutdownHost(array $params): HostShutdownResponse
     {
         $pathParams = [];
         if (!array_key_exists('host_id', $params)) {
@@ -301,7 +314,7 @@ final class ComputeServiceClient
         }
         $pathParams['host_id'] = (string) $params['host_id'];
         $result = $this->inner->invoke(self::shutdownHostSpec(), $pathParams, null);
-        return $result->body;
+        return HostShutdownResponse::fromArray((array) $result->body);
     }
 
     public function startVm(array $params): OperationHandle
@@ -338,32 +351,34 @@ final class ComputeServiceClient
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function updateNetwork(array $params, array $body): OperationHandle
+    public function updateNetwork(array $params, UpdateNetworkPayload|array $body): OperationHandle
     {
         $pathParams = [];
         if (!array_key_exists('network_id', $params)) {
             throw new InvalidPathError('network_id');
         }
         $pathParams['network_id'] = (string) $params['network_id'];
-        $result = $this->inner->invoke(self::updateNetworkSpec(), $pathParams, $body);
+        $normalizedBody = $body instanceof UpdateNetworkPayload ? $body : UpdateNetworkPayload::fromArray($body);
+        $result = $this->inner->invoke(self::updateNetworkSpec(), $pathParams, $normalizedBody->toArray());
         return OperationHandle::fromArray((array) $result->body);
     }
 
-    public function updateNetworkAndWait(array $params, array $body): OperationHandle
+    public function updateNetworkAndWait(array $params, UpdateNetworkPayload|array $body): OperationHandle
     {
         $handle = $this->updateNetwork($params, $body);
         return $this->inner->waiter()->wait($handle);
     }
 
-    public function upsertBootRegistryEntry(array $params, array $body): array
+    public function upsertBootRegistryEntry(array $params, BootRegistryUpsertPayload|array $body): BootRegistryEntry
     {
         $pathParams = [];
         if (!array_key_exists('mac', $params)) {
             throw new InvalidPathError('mac');
         }
         $pathParams['mac'] = (string) $params['mac'];
-        $result = $this->inner->invoke(self::upsertBootRegistryEntrySpec(), $pathParams, $body);
-        return $result->body;
+        $normalizedBody = $body instanceof BootRegistryUpsertPayload ? $body : BootRegistryUpsertPayload::fromArray($body);
+        $result = $this->inner->invoke(self::upsertBootRegistryEntrySpec(), $pathParams, $normalizedBody->toArray());
+        return BootRegistryEntry::fromArray((array) $result->body);
     }
 
     private static function attachInterfaceSpec(): OperationSpec
