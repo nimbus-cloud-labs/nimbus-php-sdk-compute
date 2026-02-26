@@ -223,13 +223,6 @@ final class ComputeServiceClient
         return $result->body;
     }
 
-    public function listIdempotencyRecords(): IdempotencyListResponse
-    {
-        $pathParams = [];
-        $result = $this->inner->invoke(self::listIdempotencyRecordsSpec(), $pathParams, null);
-        return IdempotencyListResponse::fromArray((array) $result->body);
-    }
-
     public function listNetworks(): mixed
     {
         $pathParams = [];
@@ -640,25 +633,6 @@ final class ComputeServiceClient
             'Heartbeat',
             SdkHttpMethod::POST,
             '/heartbeat',
-            200,
-            [],
-            false,
-            null,
-            false
-        );
-        return $spec;
-    }
-
-    private static function listIdempotencyRecordsSpec(): OperationSpec
-    {
-        static $spec = null;
-        if ($spec instanceof OperationSpec) {
-            return $spec;
-        }
-        $spec = new OperationSpec(
-            'ListIdempotencyRecords',
-            SdkHttpMethod::GET,
-            '/internal/idempotency',
             200,
             [],
             false,
